@@ -24,8 +24,23 @@ class RelationshipRelationEntity extends RelationAbstractRelatingEntity
     public function __construct(string $id, string $sourceRelationshipReference, string $targetRelationshipReference, string $relationKind)
     {
         $this->bootEntity($id);
-        $this->sourceRelationshipReference = $sourceRelationshipReference;
-        $this->targetRelationshipReference = $targetRelationshipReference;
-        $this->relationKind = $relationKind;
+        $this->sourceRelationshipReference = $this->requiredText($sourceRelationshipReference, 'Source relationship reference', 36);
+        $this->targetRelationshipReference = $this->requiredText($targetRelationshipReference, 'Target relationship reference', 36);
+        $this->relationKind = $this->requiredText($relationKind, 'Relation kind', 64);
+    }
+
+    public function sourceRelationshipReference(): string
+    {
+        return $this->sourceRelationshipReference;
+    }
+
+    public function targetRelationshipReference(): string
+    {
+        return $this->targetRelationshipReference;
+    }
+
+    public function relationKind(): string
+    {
+        return $this->relationKind;
     }
 }
